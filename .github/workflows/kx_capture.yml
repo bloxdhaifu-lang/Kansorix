@@ -1,0 +1,14 @@
+name: kx-capture
+on: workflow_dispatch
+jobs:
+  capture:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run capture on real Windows
+        shell: cmd
+        run: kx_capture.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kx_capture
+          path: kx_capture.txt
